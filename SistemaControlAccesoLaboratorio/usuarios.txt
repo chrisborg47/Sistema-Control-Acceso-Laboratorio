@@ -1,1 +1,2 @@
 1|Christopher Phillips|Estudiante
+2|Juancho|Docente

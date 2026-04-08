@@ -84,7 +84,7 @@ public class AccesoService {
             return "El usuario no tiene accesos registrados.";
         }
 
-        long minutosTotales = 0;
+        long segundosTotales = 0;
 
         for (Acceso acceso : accesos) {
             if (acceso.getFechaHoraSalida() != null) {
@@ -92,13 +92,17 @@ public class AccesoService {
                         acceso.getFechaHoraEntrada(),
                         acceso.getFechaHoraSalida()
                 );
-                minutosTotales += duracion.toMinutes();
+                segundosTotales += duracion.getSeconds();
             }
         }
 
-        long horas = minutosTotales / 60;
-        long minutos = minutosTotales % 60;
+        long horas = segundosTotales / 3600;
+        long minutos = (segundosTotales % 3600) / 60;
+        long segundos = segundosTotales % 60;
 
-        return "Tiempo total dentro del laboratorio: " + horas + " horas y " + minutos + " minutos.";
+        return "Tiempo total dentro del laboratorio: "
+                + horas + " horas, "
+                + minutos + " minutos y "
+                + segundos + " segundos.";
     }
 }
